@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosody: a guide to English versification</title>
+<meta name="claude:search" content="An interactive student guide to English prosody and versification: metrical feet, metre and line length, scansion, line endings, rhyme and sound patterning. Example lines play their rhythm syllable by syllable, a scansion trainer lets students mark stresses and check them, and exercises include a self-correcting metre quiz and a Macbeth scansion with revealable model answers. A sober, academic study page, like an annotated handout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e9e7e2);--mut:light-dark(#5b616d,#9ca2ac);--ac:light-dark(#1f3a93,#93abff);--soft:light-dark(#f3f5f9,#1b1e24);--line:light-dark(#dfe2e8,#2b2f37);--ok:light-dark(#17703f,#62d394);--no:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}h3{font-size:19px;margin-top:1.6em}
+p,li{max-width:70ch}a{color:var(--ac)}em{font-style:italic}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;color:var(--mut)}
+.b{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.b:hover{border-color:var(--ac)}.b:focus-visible,.sy:focus-visible,.chip:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.b[disabled]{opacity:.45;cursor:default}.b.pri{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.ln{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:6px;font-size:clamp(18px,2.3vw,21px)}
+.sy{display:inline-flex;flex-direction:column;align-items:center;margin:0 .42em 0 0;padding:0;border:0;background:none;font:inherit;color:inherit;transition:transform .12s,color .12s}.sy.j{margin-right:.06em}
+.mk{font-style:normal;font-weight:700;font-size:.78em;height:1.35em;color:var(--mut)}.tx{font-style:normal}.st .mk{color:var(--ac)}.st .tx{font-weight:700}
+.sy.on .tx{color:var(--ac)}.sy.hit{transform:translateY(-5px) scale(1.14)}
+.ft,.cz{color:var(--ac);opacity:.6;margin:0 .4em 0 -.12em;font-weight:700}.br{flex-basis:100%;height:2px}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sy.hit{transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ac);color:var(--bg)}
+.top .wrap{padding-top:56px;padding-bottom:52px}
+.top h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;max-width:16ch}
+.top p{font-size:18px;opacity:.9;max-width:58ch}
+.stage{margin-top:30px;background:var(--bg);color:var(--ink);border-radius:14px;padding:26px 24px 20px}
+.stage .ln{font-size:clamp(22px,3.6vw,36px)}
+.stage .cap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:16px;color:var(--mut);font-size:15px}
+.legend b{color:var(--ac);margin-right:4px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>Prosody: a guide to English versification</h1>
+    <p>English verse moves by stress. Press play on any scanned line in this guide to hear and see its beats, then mark lines yourself in the trainer and the exercises.</p>
+    <div class="stage">
+      <div class="ex hero" data-src="Who !gave / the !ball / or !paid / the !vi~ / sit !last?" data-label="Play this line"></div>
+      <div class="cap">
+        <span>Iambic pentameter: A. Pope</span>
+        <span class="legend"><b>u</b>unstressed &nbsp; <b>–</b>stressed &nbsp; <b>/</b>foot boundary &nbsp; <b>//</b>caesura</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:600;padding:8px 10px;border-radius:6px}nav a:hover{background:var(--soft)}
+nav label{flex:none;margin-left:auto;font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center;padding-left:12px}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#rhythm">1 Rhythm</a><a href="#feet">2 Feet</a><a href="#metre">3 Metre</a><a href="#scansion">4 Scansion</a><a href="#trainer">Trainer</a><a href="#endings">5 Endings</a><a href="#beyond">6 Beyond metre</a><a href="#rhyme">7 Rhyme</a><a href="#sound">8 Sound</a><a href="#exercises">9 Exercises</a><a href="#reading">10 Reading</a>
+    <label><input type="checkbox" id="snd" checked> Beat sound</label>
+  </div>
+</nav>
+
+<main>
+<section id="rhythm"><div class="wrap">
+  <h2>1. Rhythm and accentuation</h2>
+  <p>English verse is <strong>accentual-syllabic</strong>: its music rests on the pattern of stressed and unstressed syllables, whereas French verse counts syllables (the alexandrine has twelve, whatever their stress) and Greek and Latin verse measured quantity, that is to say the alternation of long and short syllables.</p>
+  <ul>
+    <li><strong>Rhythm</strong> is the succession of stressed and unstressed syllables within a line.</li>
+    <li>A line divides into <strong>feet</strong> (or beats), each foot grouping two or three syllables, at least one of which is stressed.</li>
+    <li><strong>Metre</strong> is the regular pattern produced when one type of foot recurs a set number of times.</li>
+  </ul>
+  <p class="note">Notation used throughout: <strong>u</strong> marks an unstressed (weak) syllable, <strong>–</strong> a stressed (strong) one, and <strong>/</strong> the boundary between feet.</p>
+</div></section>
+
+<style>
+.feet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:21px}.ipa{color:var(--mut);font-size:14.5px}
+.pat{font-size:26px;font-weight:800;color:var(--ac);letter-spacing:.12em}
+.card .eff{margin:0;font-size:15.5px}.card .ex{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.who{font-size:13.5px;color:var(--mut)}
+.exl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}.exl .ln{flex:1 1 auto}
+.ex .b{min-height:40px;padding:6px 12px;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.two>div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.two h3{margin-top:0}
+</style>
+<section id="feet"><div class="wrap">
+  <h2>2. The metrical feet</h2>
+  <p>The first four feet below can build whole lines; the spondee, the pyrrhic and the amphimacer occur mainly as local substitutions, while the amphibrach sustains light and comic verse. The amphimacer is optional: useful for close scansion, dispensable otherwise. Pronunciations are given in British IPA.</p>
+  <div class="feet">
+    <div class="card"><h3>Iamb</h3><span class="ipa">/ˈaɪæm/ · adj. iambic /aɪˈæmbɪk/</span><span class="pat">u –</span><p class="eff">Closest to the natural rhythm of English speech.</p><div class="ex" data-src="I !grant / in~ !deed / that !fields / and !flocks / have !charms" data-who="G. Crabbe"></div></div>
+    <div class="card"><h3>Trochee</h3><span class="ipa">/ˈtrəʊkiː/ · adj. trochaic /trəʊˈkeɪɪk/</span><span class="pat">– u</span><p class="eff">The reverse of the iamb; at the start of a line, force or urgency.</p><div class="ex" data-src="!Flut~ ters / in !blood / and !pant~ / ing !beats / the !ground" data-who="A. Pope"></div></div>
+    <div class="card"><h3>Anapaest</h3><span class="ipa">/ˈænəpiːst/ · adj. anapaestic /ˌænəˈpiːstɪk/</span><span class="pat">u u –</span><p class="eff">Speed, lightness, a galloping movement.</p><div class="ex" data-src="And the !good / south !wind / still !blew / be~ !hind" data-who="S. T. Coleridge"></div></div>
+    <div class="card"><h3>Dactyl</h3><span class="ipa">/ˈdæktɪl/ · adj. dactylic /dækˈtɪlɪk/</span><span class="pat">– u u</span><p class="eff">A falling, often solemn swing.</p><div class="ex" data-src="!Wind of the / !west~ ern / !sea" data-who="Tennyson"></div></div>
+    <div class="card"><h3>Spondee</h3><span class="ipa">/ˈspɒndiː/ · adj. spondaic /spɒnˈdeɪɪk/</span><span class="pat">– –</span><p class="eff">Weight and emphasis; rare, mostly at the start of a line.</p><div class="ex" data-src="!Speak, !spi~ / rit!…" data-who="P. B. Shelley"></div></div>
+    <div class="card"><h3>Pyrrhic</h3><span class="ipa">/ˈpɪrɪk/ · adj. pyrrhic /ˈpɪrɪk/</span><span class="pat">u u</span><p class="eff">Lightness and speed; often followed by a spondee (u u – –).</p><div class="ex" data-src="To the / !last !syl~ / la~ ble / of re~ / !cord~ ed !time" data-who="Shakespeare"></div></div>
+    <div class="card"><h3>Amphibrach</h3><span class="ipa">/ˈæmfɪbræk/ · adj. amphibrachic /ˌæmfɪˈbrækɪk/</span><span class="pat">u – u</span><p class="eff">A rocking, lilting rhythm; the metre of the limerick.</p><div class="ex" data-src="There !was an / old !Man with / a !beard" data-who="E. Lear"></div></div>
+    <div class="card"><h3>Amphimacer or cretic <span class="who">(optional)</span></h3><span class="ipa">/æmˈfɪməsə/, /ˈkriːtɪk/ · adj. amphimacric /ˌæmfɪˈmækrɪk/, cretic</span><span class="pat">– u –</span><p class="eff">A firm, clipped close; mostly at the end of a line.</p><div class="ex" data-src="… !glow~ ing !hands" data-who="Tennyson"></div></div>
+  </div>
+  <p style="margin-top:20px">Note that the examples mix feet: Pope's line opens on a trochee before settling into iambs, and Tennyson's ends on a single stressed syllable.</p>
+  <div class="two">
+    <div><h3>Rising rhythm</h3><p>The foot ends on the stress (iambs, anapaests); the line seems to move forward towards its strong beats.</p></div>
+    <div><h3>Falling rhythm</h3><p>The foot begins on the stress (trochees, dactyls); the line seems to fall away from each beat.</p></div>
+  </div>
+  <p class="who" style="margin-top:14px">Spelling note: British usage favours <em>anapaest</em> (adjective <em>anapaestic</em>); <em>anapest</em> is the American form.</p>
+</div></section>
+
+<style>
+.exs{display:grid;gap:18px;margin:20px 0}
+.exs>div{border-left:3px solid var(--ac);padding:4px 0 4px 16px}
+</style>
+<section id="metre"><div class="wrap">
+  <h2>3. Metre and line length</h2>
+  <p>A metre is named by combining the adjective of its dominant foot with the number of feet per line.</p>
+  <div class="exs">
+    <div><div class="ex" data-src="I per~ !ceive / a young !bird / in this !bush" data-who="E. Lear: anapaestic trimeter, three anapaests"></div></div>
+    <div><div class="ex" data-src="Who !gave / the !ball / or !paid / the !vi~ / sit !last?" data-who="A. Pope: iambic pentameter, five iambs"></div></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Feet per line</th><th>Name</th><th>Feet per line</th><th>Name</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>monometer</strong> /mɒˈnɒmɪtə/</td><td>5</td><td><strong>pentameter</strong> /pɛnˈtæmɪtə/</td></tr>
+      <tr><td>2</td><td><strong>dimeter</strong> /ˈdɪmɪtə/</td><td>6</td><td><strong>hexameter</strong> /hɛkˈsæmɪtə/</td></tr>
+      <tr><td>3</td><td><strong>trimeter</strong> /ˈtrɪmɪtə/ or /ˈtraɪmiːtə/</td><td>7</td><td><strong>heptameter</strong> /hɛpˈtæmɪtə/</td></tr>
+      <tr><td>4</td><td><strong>tetrameter</strong> /tɪˈtræmɪtə/</td><td>8</td><td><strong>octameter</strong> /ɒkˈtæmɪtə/</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Iambic pentameter and blank verse</h3>
+  <p>Unrhymed iambic pentameter, known as <strong>blank verse</strong>, is generally regarded as the basic English line: it is the metre of Shakespeare's plays, of Milton's <em>Paradise Lost</em> and of much Romantic meditative verse. Strict regularity would soon become monotonous, so poets vary it constantly, most commonly by a trochaic inversion at the start of the line or after a pause.</p>
+  <p>Scansion is therefore a matter of identifying the underlying pattern and then reading the departures from it as meaningful: a substitution tends to fall on the words the poet wishes to stress.</p>
+</div></section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px;margin:16px 0 8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;max-width:none}
+.steps li::before{content:counter(s);font-weight:800;color:var(--bg);background:var(--ac);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px}
+.case{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:18px}
+.case h3{margin:0 0 10px;font-size:18px}.case .ex+.ex{margin-top:10px}.case p{margin:12px 0 0}
+.case ul{margin:10px 0 0;padding-left:20px}
+</style>
+<section id="scansion"><div class="wrap">
+  <h2>4. Scansion in practice</h2>
+  <h3>How to scan a line</h3>
+  <ol class="steps">
+    <li>Read the line aloud at normal speed, without forcing a beat.</li>
+    <li>Count the syllables and mark each one u (unstressed) or – (stressed); check stresses in a dictionary when unsure.</li>
+    <li>Divide the line into feet with /, looking for the foot that recurs most often.</li>
+    <li>Name the metre: the dominant foot plus the number of feet (section 3).</li>
+    <li>Note every departure from the pattern and ask which word it highlights; that is where scansion becomes interpretation.</li>
+  </ol>
+  <p>Each example below gives the metre, a scanned line or two, and the point it illustrates. Read every example aloud, then press play.</p>
+
+  <div class="case"><h3>Iambic pentameter (blank verse): Shakespeare, <em>The Tempest</em>, I.2</h3>
+    <div class="ex" data-src="If !by / your !art, / my !dear~ / est !fa~ / ther, !you have"></div>
+    <p>Miranda's opening line is a regular iambic pentameter closed by an extra unstressed syllable (a feminine ending, see section 5). Her second line, <em>Put the wild waters in this roar, allay them</em>, can be scanned as six trochees; it can equally be read as a pentameter that opens on a trochaic inversion (<em>Put the</em>), loads a double stress on <em>wild wa-</em>, and ends on a feminine <em>them</em>. The disturbance of the metre enacts the storm Miranda describes.</p>
+    <div class="ex" style="margin-top:12px" data-src="!Put the / !wild !wa~ / ters in / this !roar, / al~ !lay them" data-who="Second line, read as a pentameter"></div>
+  </div>
+
+  <div class="case"><h3>Iambic tetrameter: Walter Scott, <em>The Lady of the Lake</em>, Canto I (1810)</h3>
+    <div class="ex" data-src="The !stag / at !eve / had !drunk / his !fill, | Where !danced / the !moon / on !Mo~ / nan's !rill,"></div>
+    <p>Ten lines of perfectly regular iambic tetrameter in rhyming couplets: the brisk, even four-beat line suits narrative and the momentum of the chase.</p>
+  </div>
+
+  <div class="case"><h3>Iambic monometer: Robert Herrick, “Upon His Departure Hence”</h3>
+    <div class="ex" data-src="Thus !I | Pass !by | And !die"></div>
+    <p>A single iamb per line, a rare form; the extreme brevity of each line mimics a life fading out, and the poem ends on <em>Farewell</em>.</p>
+  </div>
+
+  <div class="case"><h3>Dactylic hexameter: H. W. Longfellow, <em>Evangeline</em> (1847)</h3>
+    <div class="ex" data-src="!This is the / !for~ est pri~ / !me~ val. The / !mur~ mur~ ing / !pines and the / !hem~ locks"></div>
+    <p>Five dactyls and a closing two-syllable foot, the epic metre of Homer and Virgil transposed into English accentual verse. Several lines replace a dactyl with a trochee (<em>Stand like / harpers / hoar</em>), which slows the movement on the most solemn images.</p>
+  </div>
+
+  <div class="case"><h3>Trochaic octameter: Tennyson, “Locksley Hall”</h3>
+    <div class="ex" data-src="!Love took / !up the / !glass of / !Time, and // / !turn'd it / !in his / !glow~ ing / !hands;"></div>
+    <p>Eight trochees, the last cut short by <strong>catalexis</strong> (the final unstressed syllable is dropped so that the line ends on a stress). A strong caesura (//) splits most lines in two, so they can almost be heard as pairs of tetrameters. The same long trochaic line appears in:</p>
+    <ul>
+      <li>Mathilde Blind, on migrating birds: <em>What a twitter! what a tumult! what a whirr of wheeling wings!</em></li>
+      <li>E. A. Poe, “The Raven”: <em>Once upon a midnight dreary, while I pondered, weak and weary</em>, where some lines are catalectic and others are filled out with feminine rhymes.</li>
+      <li>Robert Browning, “A Toccata of Galuppi's”: <em>Dear dead women, with such hair, too, what's become of all the gold</em></li>
+      <li>Robert Service, “The Song of the Camp-Fire”: <em>Heed me, feed me, I am hungry, I am red-tongued with desire</em></li>
+    </ul>
+  </div>
+
+  <div class="case"><h3>Mixed rhythms: William Blake, “London”</h3>
+    <div class="ex" data-src="How the !chim~ / ney !swee~ / per's !cry"></div>
+    <div class="ex" data-src="!Eve~ ry / !black~ 'ning / !church ap~ / !pals"></div>
+    <p>Lines 1 and 3 open on an anapaest, while lines 2 and 4 hammer out a heavy trochaic rhythm: the metrical pattern pairs the lines as the syntax pairs cries and the walls that receive them.</p>
+  </div>
+</div></section>
+
+<style>
+#trainer{background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{font:inherit;font-size:14.5px;min-height:44px;padding:8px 12px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.panel{background:var(--bg);border-radius:14px;padding:22px 20px}
+.tr .ln{font-size:clamp(20px,2.8vw,26px)}
+.tr button.sy{cursor:pointer;border-radius:7px;padding:2px 5px;min-height:52px;min-width:30px;margin-right:.18em}.tr button.sy.j{margin-right:.02em}.tr button.sy:hover{background:var(--soft)}
+.tr .sy.ok .mk{color:var(--ok)}.tr .sy.no{background:color-mix(in srgb,var(--no) 15%,transparent)}.tr .sy.no .mk{color:var(--no)}
+.hidefeet .ft,.hidefeet .cz{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fb{min-height:1.6em;margin:10px 0 0;font-weight:600}.fb.good{color:var(--ok)}.fb.bad{color:var(--no)}
+.name{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-size:14.5px;color:var(--mut)}
+</style>
+<section id="trainer"><div class="wrap">
+  <h2>Scansion trainer</h2>
+  <p>Choose a line, then tap each syllable to mark it: one tap for <strong>–</strong> (stressed), a second for <strong>u</strong> (unstressed), a third to clear it. Check your marks, reveal the model if you are stuck, then name the metre.</p>
+  <div class="chips" id="trChips"></div>
+  <div class="panel">
+    <div id="trHost"></div>
+    <div class="name">
+      <span>Name the metre:</span>
+      <select id="tFoot" aria-label="Dominant foot"><option value="">foot…</option></select>
+      <select id="tLen" aria-label="Number of feet"><option value="">length…</option></select>
+      <button class="b" id="tName" type="button">Check name</button>
+      <span class="fb" id="tNameFb" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="hint">Readers sometimes disagree on minor stresses (on <em>and</em>, <em>the</em> or the second syllable of a compound): the model gives one defensible reading.</p>
+</div></section>
+
+<style>
+.verse{margin:14px 0;padding-left:16px;border-left:3px solid var(--line);font-style:italic}
+.verse span{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+</style>
+<section id="endings"><div class="wrap">
+  <h2>5. Line endings and line breaks</h2>
+  <div class="grid2">
+    <div><h3>Masculine and feminine endings</h3>
+      <ul>
+        <li><strong>Masculine ending</strong>: the line closes on a stressed syllable, giving a firm, conclusive close.</li>
+        <li><strong>Feminine ending</strong>: an extra unstressed syllable follows the last stress. Common in iambic verse, it lightens the line and leaves it open.</li>
+      </ul>
+      <p>In this passage from Shelley's <em>Prometheus Unbound</em>, lines 2 and 3 have feminine endings (<em>Heaven</em>, <em>terror</em>):</p>
+      <div class="verse"><span>Disdain! Ah no! I pity thee. What ruin</span><span>Will hunt the undefended through wide Heaven!</span><span>How will thy soul, cloven to its depth with terror,</span><span>Gape like a hell within!</span></div>
+    </div>
+    <div><h3>Catalexis</h3>
+      <p>A <strong>catalectic</strong> line lacks its final unstressed syllable, so that a falling metre (trochaic, dactylic) ends on a stress, as in “Locksley Hall” (section 4). A line with its full complement of syllables is <strong>acatalectic</strong>.</p>
+      <h3>Caesura</h3>
+      <p>The <strong>caesura</strong> is a pause within the line, usually marked by punctuation or a syntactic break and noted //. Its position can balance a line symmetrically or throw it off balance.</p>
+    </div>
+  </div>
+  <h3>End-stopped lines and enjambment</h3>
+  <div class="grid2">
+    <div><p>An <strong>end-stopped</strong> line coincides with a pause in sense and syntax:</p>
+      <div class="verse"><span>The grey gaunt days dividing us in twain</span><span>Seemed hopeless hills my strength must faint to climb.</span></div><p class="who">T. Hardy</p></div>
+    <div><p>A <strong>run-on line</strong> (or <strong>enjambment</strong>) carries the sentence over the line break, so that the sense spills into the next line:</p>
+      <div class="verse"><span>And I have loved thee, Ocean! and my joy</span><span>Of youthful sports was on thy breast to be</span><span>Borne, like thy bubbles, onward…</span></div><p class="who">Lord Byron</p></div>
+  </div>
+  <p>In Byron's lines the enjambment itself performs the motion of the waves, <em>borne</em> landing at the head of the third line as the swimmer is carried forward.</p>
+</div></section>
+
+<section id="beyond"><div class="wrap">
+  <h2>6. Beyond regular metre</h2>
+  <h3>Sprung rhythm</h3>
+  <p>G. M. Hopkins's sprung rhythm counts only the stresses in a line and lets the number of unstressed syllables vary freely, so that clusters of adjacent stresses alternate with runs of weak syllables. The result is strong, panting and stammering, with sudden bursts of energy closer to speech or music than to the regular beat of accentual-syllabic verse.</p>
+  <div class="case"><div class="ex" data-src="!Woe, !world~ sor~ row; on an !age~ !old !an~ vil !wince and !sing…" data-who="G. M. Hopkins: stresses only, no feet"></div></div>
+  <h3>Free verse</h3>
+  <p>Free verse follows no regular pattern of stress, rhyme or stanza form; its rhythm comes instead from syntax, repetition and the placing of the line break. Loosened metre can already be heard in Shakespeare's last plays, but free verse becomes a dominant mode only with twentieth-century poets such as T. S. Eliot.</p>
+</div></section>
+
+<section id="rhyme"><div class="wrap">
+  <h2>7. Rhyme</h2>
+  <p>Rhyme is classified by its position in the line, by the exactness of the sound match, and by the number of syllables involved.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Type</th><th>Definition</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>End rhyme</strong></td><td>rhyme between the last words of lines</td><td><em>The stag at eve had drunk his fill, / Where danced the moon on Monan's rill</em> (W. Scott)</td></tr>
+      <tr><td><strong>Internal rhyme</strong></td><td>rhyme within a single line</td><td><em>Stood by me, knee to knee</em> (S. T. Coleridge)</td></tr>
+      <tr><td><strong>Sight rhyme</strong> (eye rhyme)</td><td>words spelt alike but pronounced differently</td><td><em>There was an Old Man who said “Hush! / I perceive a young bird in this bush!”</em> (E. Lear)</td></tr>
+      <tr><td><strong>Slant rhyme</strong> (half rhyme)</td><td>imperfect rhyme on consonants or vowels only; favoured by twentieth-century poets reacting against strict rhyme</td><td><em>faces / fusses, snow-dazed / sun-dozed</em> (W. Owen, “Exposure”)</td></tr>
+      <tr><td><strong>Masculine rhyme</strong></td><td>rhyme on a single stressed syllable</td><td><em>Tyger Tyger, burning bright, / In the forests of the night</em> (W. Blake)</td></tr>
+      <tr><td><strong>Feminine rhyme</strong></td><td>a stressed syllable followed by one or more unstressed syllables</td><td><em>the master-mistress of my passion / … as is false women's fashion</em> (Shakespeare, Sonnet 20)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Heroic couplets</h3>
+  <p>Iambic pentameters rhyming in pairs (aa, bb, cc…) are called <strong>heroic couplets</strong>, the dominant form of Dryden and Pope:</p>
+  <div class="verse"><span>Youth, beauty, graceful action seldom <strong>fail</strong>;</span><span>But common interest always will <strong>prevail</strong>,</span><span>And pity never ceases to be <strong>shown</strong></span><span>To him who makes the people's wrongs his <strong>own</strong>.</span></div><p class="who">J. Dryden</p>
+</div></section>
+
+<section id="sound"><div class="wrap">
+  <h2>8. Sound patterning</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Device</th><th>Definition</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Alliteration</strong></td><td>repetition of initial consonants</td><td><em>Full <u>f</u>athom <u>f</u>ive thy <u>f</u>ather lies</em> (Shakespeare)</td></tr>
+      <tr><td><strong>Consonance</strong></td><td>repetition of consonants anywhere in the word</td><td><em>Alone, alone, all, all alone</em> (S. T. Coleridge)</td></tr>
+      <tr><td><strong>Assonance</strong></td><td>repetition of vowel sounds within a line</td><td><em>Of power, of honour, of omnipotence</em> (C. Marlowe)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Alliteration was the structural principle of Old and Middle English verse, where it was all but compulsory and bound the two halves of each line together: <em>Wyth chynne and cheke full swete</em> (<em>Sir Gawain and the Green Knight</em>). In later verse it becomes an ornament whose effect depends on the sound repeated: soft sibilants and liquids suggest calm or menace, plosives (p, b, t, d, k, g) violence or emphasis.</p>
+</div></section>
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:14px}
+.q .l{font-size:19px;font-style:italic;margin:0 0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.opts .chip{font-size:14px;min-height:40px}
+.q .sol{margin-top:14px}
+.mac{display:grid;gap:14px;margin-top:16px}
+.mac .tr{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mac .num{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:12px;background:var(--soft);margin-bottom:6px}
+details{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 18px}summary{cursor:pointer;font-weight:700;min-height:28px}
+</style>
+<section id="exercises"><div class="wrap">
+  <h2>9. Exercises</h2>
+  <h3>Exercise 1: identify the metre</h3>
+  <p>For each line, choose the dominant foot and the number of feet, then check. You can reveal the scansion afterwards.</p>
+  <div id="quiz"></div>
+
+  <h3 style="margin-top:44px">Exercise 2: <em>Macbeth</em>, V.5</h3>
+  <p>Scan the following lines. Which are regular iambic pentameters? Find instances of iambs, trochees, anapaests and dactyls, and show how the departures from the metre underline the ideas expressed. Mark each line, check it, and only then open the model answer.</p>
+  <div class="mac" id="mac"></div>
+  <details><summary>Show the overall commentary</summary>
+    <p>Only lines 4, 7 and 8 are fully regular iambic pentameters, and line 1 is regular apart from its feminine ending. The regular lines carry the generalising statements about time and the actor's measured performance; the irregular ones gather round the images of death and meaninglessness. The speech thus moves from the dragging regularity of the opening, through the hammered stresses of <em>Out, out, brief candle!</em>, towards a collapse of the metre itself in <em>Told by an idiot</em> and the truncated <em>Signifying nothing</em>, where the verse runs out of syllables as Macbeth's life runs out of meaning.</p>
+  </details>
+
+  <h3 style="margin-top:44px">Exercise 3: rhyme and sound</h3>
+  <p>Study the rhyme and alliteration patterns of a poem from the course anthology, using the categories of sections 7 and 8.</p>
+</div></section>
+
+<section id="reading"><div class="wrap">
+  <h2>10. Further reading</h2>
+  <ul>
+    <li><a href="https://www.bardweb.net/content/readings/hamlet/lines.html">Line Analysis: <em>Hamlet</em>, “To be, or not to be”</a> (J. M. Pressley, Shakespeare Resource Center). A line-by-line scansion of the soliloquy, naming iambs, trochees, spondees and pyrrhics, which shows how metre carries meaning: the feminine endings of the opening lines enact Hamlet's hesitation, regular stretches quicken the thought, and irregular lines are weighed as deliberate effects or textual accidents. Read it after Exercise 2 and compare its method with your own.</li>
+    <li>Main source: Françoise Grellet, <em>An Introduction to English Literature</em> (Hachette), chapter on versification: the source of the definitions in sections 1 to 8.</li>
+  </ul>
+  <p class="who">N.B.: AI has been used to adapt the sources and format this document.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={m:{},q:{}};
+
+function parse(src){
+  const out=[];let f=0;
+  for(const t of src.trim().split(/\s+/)){
+    if(t==='/'){f++;continue}
+    if(t==='//'){if(out.length)out[out.length-1].caes=1;continue}
+    if(t==='|'){if(out.length)out[out.length-1].br=1;f++;continue}
+    let x=t,s=x.startsWith('!');if(s)x=x.slice(1);
+    const j=x.endsWith('~');if(j)x=x.slice(0,-1);
+    out.push({t:x,s,j,f});
+  }
+  return out;
+}
+function markup(syl,train){
+  let h='';
+  syl.forEach((x,i)=>{
+    const p=syl[i-1];
+    if(p&&x.f!==p.f&&!p.br)h+='<span class="ft" aria-hidden="true">/</span>';
+    const cls='sy'+(x.j?' j':'')+(!train&&x.s?' st':'');
+    h+=train
+      ?`<button type="button" class="${cls}" data-i="${i}" aria-label="${esc(x.t)}: not marked"><b class="mk">·</b><i class="tx">${esc(x.t)}</i></button>`
+      :`<span class="${cls}"><b class="mk">${x.s?'–':'u'}</b><i class="tx">${esc(x.t)}</i></span>`;
+    if(x.caes)h+='<span class="cz" aria-hidden="true">//</span>';
+    if(x.br)h+='<span class="br"></span>';
+  });
+  return h;
+}
+
+let ac=null;
+function beep(st){
+  if(!$('#snd').checked)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type='sine';o.frequency.value=st?660:330;
+    g.gain.setValueAtTime(st?.22:.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.14);
+  }catch(e){}
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(ln,syl){
+  if(ln.dataset.busy)return;ln.dataset.busy=1;
+  const els=$$('.sy',ln);
+  for(let i=0;i<els.length;i++){
+    els[i].classList.add('on');if(syl[i].s)els[i].classList.add('hit');
+    beep(syl[i].s);
+    await wait(syl[i].caes?640:(syl[i].br?520:340));
+    els[i].classList.remove('on','hit');
+  }
+  delete ln.dataset.busy;
+}
+
+/* static examples */
+for(const el of $$('.ex')){
+  const syl=parse(el.dataset.src);
+  el.innerHTML=`<div class="exl"><div class="ln">${markup(syl,false)}</div><button type="button" class="b${el.classList.contains('hero')?' pri':''}">▶ ${esc(el.dataset.label||'Play')}</button></div>${el.dataset.who?`<div class="who">${esc(el.dataset.who)}</div>`:''}`;
+  const ln=$('.ln',el);
+  $('button',el).addEventListener('click',()=>play(ln,syl));
+}
+
+/* trainer component */
+const MK=[ '·','–','u' ];
+function trainer(host,id,src,note){
+  const syl=parse(src);
+  const marks=state.m[id]||(state.m[id]=syl.map(()=>0)); // 0 blank, 1 stressed, 2 unstressed
+  host.innerHTML=`<div class="ln hidefeet">${markup(syl,true)}</div>
+    <div class="row"><button type="button" class="b chk">Check</button><button type="button" class="b rev">Show model answer</button><button type="button" class="b clr">Clear</button><button type="button" class="b ply" disabled>▶ Play rhythm</button></div>
+    <p class="fb" aria-live="polite"></p>${note?`<div class="note" hidden>${note}</div>`:''}`;
+  const ln=$('.ln',host),btns=$$('.sy',ln),fb=$('.fb',host);
+  const paint=()=>btns.forEach((b,i)=>{b.querySelector('.mk').textContent=MK[marks[i]];b.setAttribute('aria-label',syl[i].t+': '+['not marked','stressed','unstressed'][marks[i]])});
+  const reset=()=>{btns.forEach(b=>b.classList.remove('ok','no'));fb.textContent='';fb.className='fb'};
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{if(host.dataset.rev)return;marks[i]=(marks[i]+1)%3;reset();paint();snap()}));
+  $('.chk',host).addEventListener('click',()=>{
+    let ok=0,blank=0;
+    btns.forEach((b,i)=>{b.classList.remove('ok','no');if(!marks[i]){blank++;return}const good=(marks[i]===1)===syl[i].s;b.classList.add(good?'ok':'no');if(good)ok++});
+    const n=syl.length;
+    fb.className='fb '+(ok===n?'good':'bad');
+    fb.textContent=ok===n?'All '+n+' syllables correct. Now look at the feet: open the model to see the boundaries.':ok+' of '+n+' syllables correct'+(blank?', '+blank+' still unmarked':'')+'. Read the line aloud again.';
+  });
+  $('.rev',host).addEventListener('click',()=>{
+    host.dataset.rev=1;
+    syl.forEach((x,i)=>marks[i]=x.s?1:2);paint();reset();
+    btns.forEach((b,i)=>{b.classList.toggle('st',syl[i].s);b.disabled=true});
+    ln.classList.remove('hidefeet');
+    $('.ply',host).disabled=false;
+    const nt=$('.note',host);if(nt)nt.hidden=false;
+    $('.rev',host).disabled=true;$('.chk',host).disabled=true;
+    snap();
+  });
+  $('.clr',host).addEventListener('click',()=>{
+    delete host.dataset.rev;marks.fill(0);reset();
+    btns.forEach(b=>{b.classList.remove('st');b.disabled=false});
+    ln.classList.add('hidefeet');$('.ply',host).disabled=true;$('.rev',host).disabled=false;$('.chk',host).disabled=false;
+    const nt=$('.note',host);if(nt)nt.hidden=true;snap();
+  });
+  $('.ply',host).addEventListener('click',()=>play(ln,syl));
+  paint();
+}
+
+/* trainer lines */
+const FEET=['iambic','trochaic','anapaestic','dactylic','amphibrachic'];
+const LENS=['monometer','dimeter','trimeter','tetrameter','pentameter','hexameter','heptameter','octameter'];
+const TR=[
+  {w:'W. Scott',src:'The !stag / at !eve / had !drunk / his !fill,',f:0,n:4},
+  {w:'G. Crabbe',src:'I !grant / in~ !deed / that !fields / and !flocks / have !charms',f:0,n:5},
+  {w:'A. Pope',src:'Who !gave / the !ball / or !paid / the !vi~ / sit !last?',f:0,n:5},
+  {w:'R. Herrick',src:'Thus !I',f:0,n:1},
+  {w:'E. Lear',src:'I per~ !ceive / a young !bird / in this !bush',f:2,n:3},
+  {w:'Tennyson',src:'!Wind of the / !west~ ern / !sea',f:3,n:3},
+  {w:'H. W. Longfellow',src:'!This is the / !for~ est pri~ / !me~ val. The / !mur~ mur~ ing / !pines and the / !hem~ locks',f:3,n:6},
+  {w:'Tennyson, “Locksley Hall”',src:'!Love took / !up the / !glass of / !Time, and // / !turn\'d it / !in his / !glow~ ing / !hands;',f:1,n:8},
+  {w:'E. A. Poe',src:'!Once up~ / !on a / !mid~ night / !drear~ y, // / !while I / !pon~ dered, / !weak and / !wear~ y',f:1,n:8},
+  {w:'M. Blind',src:'!What a / !twit~ ter! / !what a / !tu~ mult! / !what a / !whirr of / !wheel~ ing / !wings!',f:1,n:8},
+  {w:'E. Lear (limerick)',src:'There !was an / old !Man with / a !beard',f:4,n:3}
+];
+FEET.forEach((f,i)=>$('#tFoot').insertAdjacentHTML('beforeend',`<option value="${i}">${f}</option>`));
+LENS.forEach((f,i)=>$('#tLen').insertAdjacentHTML('beforeend',`<option value="${i+1}">${f}</option>`));
+let cur=0;
+$('#trChips').innerHTML=TR.map((t,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${i+1}. ${esc(t.w)}</button>`).join('');
+function pick(i){
+  cur=i;$$('#trChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
+  trainer($('#trHost'),'t'+i,TR[i].src);
+  $('#tFoot').value='';$('#tLen').value='';$('#tNameFb').textContent='';$('#tNameFb').className='fb';
+}
+$('#trChips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pick(+c.dataset.i)});
+$('#tName').addEventListener('click',()=>{
+  const t=TR[cur],f=$('#tFoot').value,n=$('#tLen').value,fb=$('#tNameFb');
+  if(f===''||n===''){fb.className='fb bad';fb.textContent='Choose both a foot and a length.';return}
+  const okF=+f===t.f,okN=+n===t.n;
+  fb.className='fb '+(okF&&okN?'good':'bad');
+  fb.textContent=okF&&okN?'Correct: '+FEET[t.f]+' '+LENS[t.n-1]+'.':(okF?'Right foot; count the feet again.':okN?'Right length; look again at where the stress falls in each foot.':'Not yet: find the recurring foot first, then count.');
+});
+
+/* exercise 1 quiz */
+const Q=[
+  {l:'Marks of weakness, marks of woe.',w:'W. Blake',src:'!Marks of / !weak~ ness, / !marks of / !woe.',f:1,n:4,e:'Trochaic tetrameter, catalectic: three trochees and a final stressed syllable. The insistent falling beat lands each time on the repeated <em>marks</em>.'},
+  {l:'Merrily, merrily, shall I live now',w:'W. Shakespeare',src:'!Mer~ ri~ ly, / !mer~ ri~ ly, / !shall I live / !now',f:3,n:4,e:'Dactylic tetrameter, catalectic: three dactyls and a closing stress on <em>now</em>. The skipping dactyls suit Ariel\'s song of release.'},
+  {l:'With eyes severe and beard of formal cut',w:'W. Shakespeare',src:'With !eyes / se~ !vere / and !beard / of !for~ / mal !cut',f:0,n:5,e:'A perfectly regular iambic pentameter, as measured and formal as the justice it describes.'},
+  {l:'When they said, “Is it small?” / He replied, “Not at all.”',w:'E. Lear',src:'When they !said, / “Is it !small?” | He re~ !plied, / “Not at !all.”',f:2,n:2,e:'Anapaestic dimeter: two anapaests in each short line (lines 3 and 4 of a limerick, often printed as one line of four anapaests).'},
+  {l:'Like a pillow of thorns for thy slumberless head',w:'P. B. Shelley',src:'Like a !pil~ / low of !thorns / for thy !slum~ / ber~ less !head',f:2,n:4,e:'Anapaestic tetrameter: four regular anapaests, whose rocking movement plays ironically against the sleeplessness the line evokes.'}
+];
+$('#quiz').innerHTML=Q.map((q,k)=>`<div class="q" data-k="${k}">
+  <p class="l">${k+1}. ${esc(q.l)}</p><div class="who">${esc(q.w)}</div>
+  <div class="opts" data-g="f">${FEET.map((f,i)=>`<button type="button" class="chip" data-v="${i}" aria-pressed="false">${f}</button>`).join('')}</div>
+  <div class="opts" data-g="n">${LENS.map((f,i)=>`<button type="button" class="chip" data-v="${i+1}" aria-pressed="false">${f}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="b chk">Check</button><button type="button" class="b rev">Show scansion</button></div>
+  <p class="fb" aria-live="polite"></p><div class="sol" hidden></div></div>`).join('');
+for(const box of $$('#quiz .q')){
+  const k=+box.dataset.k,q=Q[k],ans=state.q[k]||(state.q[k]={});
+  const sel=g=>{$$(`[data-g="${g}"] .chip`,box).forEach(c=>c.setAttribute('aria-pressed',String(ans[g]!=null&&+c.dataset.v===ans[g])))};
+  box.addEventListener('click',e=>{const c=e.target.closest('.opts .chip');if(!c)return;const g=c.parentElement.dataset.g;ans[g]=+c.dataset.v;sel(g);$('.fb',box).textContent='';snap()});
+  sel('f');sel('n');
+  $('.chk',box).addEventListener('click',()=>{
+    const fb=$('.fb',box);
+    if(ans.f==null||ans.n==null){fb.className='fb bad';fb.textContent='Choose a foot and a length.';return}
+    const ok=ans.f===q.f&&ans.n===q.n;
+    fb.className='fb '+(ok?'good':'bad');
+    fb.textContent=ok?'Correct: '+FEET[q.f]+' '+LENS[q.n-1]+'.':ans.f===q.f?'Right foot, wrong length.':ans.n===q.n?'Right length, wrong foot.':'Not yet: scan the line aloud and try again.';
+  });
+  $('.rev',box).addEventListener('click',()=>{
+    const s=$('.sol',box);
+    if(!s.innerHTML){
+      const syl=parse(q.src);
+      s.innerHTML=`<div class="exl"><div class="ln">${markup(syl,false)}</div><button type="button" class="b">▶ Play</button></div><div class="note">${q.e}</div>`;
+      const ln=$('.ln',s);$('button',s).addEventListener('click',()=>play(ln,syl));
+    }
+    s.hidden=!s.hidden;$('.rev',box).textContent=s.hidden?'Show scansion':'Hide scansion';
+  });
+}
+
+/* exercise 2 Macbeth */
+const M=[
+  ['To-morrow, and to-morrow, and to-morrow,','To~ !mor~ / row, !and / to~ !mor~ / row, !and / to~ !mor~ row,',1,'Iambic pentameter with a feminine ending. The weak conjunction <em>and</em> takes a beat each time, so every repetition has the same dragging shape and the line enacts the monotonous succession of days.'],
+  ['Creeps in this petty pace from day to day,','!Creeps in / this !pet~ / ty !pace / from !day / to !day,',0,'An initial trochaic inversion throws the weight onto <em>Creeps</em>; four regular iambs follow, reinforced by the plosive alliteration of <em>petty pace</em>, and reproduce the slow, even step they describe.'],
+  ['To the last syllable of recorded time;','To the / !last !syl~ / la~ ble / of re~ / !cord~ ed !time;',0,'One possible reading: a pyrrhic followed by a spondee places a heavy double stress on <em>last syl-</em>, then a run of four weak syllables hurries on until the stresses of <em>recorded time</em> close the line. Section 2 uses this line to illustrate the pyrrhic.'],
+  ['And all our yesterdays have lighted fools','And !all / our !yes~ / ter~ !days / have !light~ / ed !fools',1,'Fully regular iambic pentameter: the measured pattern suits the generalising statement, and the final stress falls on <em>fools</em>.'],
+  ['The way to dusty death. Out, out, brief candle!','The !way / to !dus~ / ty !death. // / !Out, !out, / !brief !can~ dle!',0,'Regular up to the caesura after <em>death</em>, which closes the alliteration of <em>dusty death</em>; a cluster of stressed monosyllables then follows (<em>Out, out, brief</em>), two spondees in place of iambs, and the feminine ending of <em>candle</em> lets the line gutter out like the flame.'],
+  ['Life\'s but a walking shadow; a poor player,','!Life\'s but / a !walk~ / ing !sha~ / dow; // a !poor / !play~ er,',0,'An initial trochee stresses <em>Life\'s</em>; after the caesura an anapaest and the clash of <em>poor player</em> (two adjacent stresses) break the iambic flow, and the feminine ending trails off as the image of the actor takes over.'],
+  ['That struts and frets his hour upon the stage,','That !struts / and !frets / his !hour / up~ !on / the !stage,',1,'Regular iambic pentameter (<em>hour</em> counts as one syllable): the even march of the line mimics the actor\'s self-important strutting across the stage.'],
+  ['And then is heard no more: it is a tale','And !then / is !heard / no !more: // / it !is / a !tale',1,'Regular iambic pentameter split by a strong caesura after <em>more</em>: the pause makes audible the silence of the forgotten actor, and the sentence runs on into the next line by enjambment.'],
+  ['Told by an idiot, full of sound and fury,','!Told by an / !id~ i~ ot, / !full of / !sound and / !fu~ ry,',0,'The metre collapses: if <em>idiot</em> keeps its three syllables, two dactyls open the line and three trochees follow, a falling rhythm ending on the feminine <em>fury</em>, so the line itself becomes the sound and fury it names.'],
+  ['Signifying nothing.','!Sig~ ni~ / !fy~ ing / !noth~ ing.',0,'A short line of three trochees: the verse breaks off after six syllables and leaves the rest of the pentameter empty, a metrical image of the nothing it signifies.']
+];
+$('#mac').innerHTML=M.map((m,i)=>`<div class="tr" id="mac${i}"></div>`).join('');
+M.forEach((m,i)=>{
+  const tag=m[2]?'<span class="tag">Regular iambic pentameter</span><br>':'<span class="tag">Irregular</span><br>';
+  const host=$('#mac'+i);
+  trainer(host,'m'+i,m[1],tag+m[3]);
+  host.insertAdjacentHTML('afterbegin',`<div class="num">Line ${i+1}</div>`);
+});
+
+/* persistence across republish */
+function snap(){try{window.claude?.hot?.snapshot(()=>state)}catch(e){}}
+function start(d){
+  if(d&&d.m){Object.assign(state.m,d.m)}
+  pick(0);
+  if(d&&d.m){M.forEach((m,i)=>trainer($('#mac'+i),'m'+i,m[1],(m[2]?'<span class="tag">Regular iambic pentameter</span><br>':'<span class="tag">Irregular</span><br>')+m[3]));M.forEach((m,i)=>$('#mac'+i).insertAdjacentHTML('afterbegin',`<div class="num">Line ${i+1}</div>`))}
+}
+try{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})}catch(e){start({})}
+}
+</script>
+</body>
+</html>
